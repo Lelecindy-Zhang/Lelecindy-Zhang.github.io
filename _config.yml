@@ -1,0 +1,59 @@
+# ============================================================
+# 个人科研主页配置 —— 所有标注【修改】的地方换成你自己的信息
+# ============================================================
+
+# 站点标题（浏览器标签、导航栏左侧显示）
+title: 张乐驰
+description: 张乐驰的个人科研主页：中枢神经系统损伤与康复、神经调控方向的论文发表、学术动态与个人简历。
+
+# 【修改】部署后你的 GitHub Pages 地址
+#   若仓库名为  <用户名>.github.io  ，url 填 https://<用户名>.github.io ，baseurl 留空 ""
+#   若仓库名为其他（如 homepage），baseurl 填 "/homepage"
+url: "https://lelecindy-zhang.github.io"
+baseurl: ""
+
+# ---------------- 作者信息（首页名片 / 页脚使用） ----------------
+author:
+  name: 张乐驰
+  name_en: Lechi Zhang
+  avatar: /assets/images/avatar.svg   # 【修改】换成你的真实头像照片，建议 512x512 以上方图
+  position: PI · 副主任医师
+  affiliation: 南京医科大学附属苏州医院（苏州市立医院 · 苏州市康复医院）
+  location: 中国 · 江苏 · 苏州
+  email: zhanglechi@njmu.edu.cn
+  googlescholar: ""                  # 【修改】如 https://scholar.google.com/citations?user=XXXX
+  github: Lelecindy-Zhang
+  orcid: ""                          # 【修改】如 https://orcid.org/0000-0002-1825-0097
+  linkedin: ""                       # 可选
+  twitter: ""                        # 可选（X 用户名）
+  wechat: ""                         # 可选：微信号（仅文字展示）
+
+# ---------------- 构建配置（一般无需改动） ----------------
+markdown: kramdown
+permalink: pretty
+
+include:
+  - _pages
+
+collections:
+  publications:
+    output: true
+    permalink: /publications/:path/
+
+defaults:
+  - scope:
+      path: ""
+      type: publications
+    values:
+      layout: publication
+
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+  - jekyll-seo-tag
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - .gitignore

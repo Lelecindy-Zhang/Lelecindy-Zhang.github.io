@@ -1,0 +1,19 @@
+<!-- 论文卡片：首页精选区与论文列表页共用，传入 pub -->
+<div class="pub-card">
+  <div class="pub-card-body">
+    <span class="pub-venue-badge">{{ include.pub.venue }}</span>
+    <h3 class="pub-card-title">
+      <a href="{{ include.pub.url | relative_url }}">{{ include.pub.title }}</a>
+    </h3>
+    <p class="pub-authors">{{ include.pub.authors }}</p>
+    {% if include.pub.tldr %}
+    <p class="pub-tldr">{{ include.pub.tldr }}</p>
+    {% endif %}
+  </div>
+  <div class="pub-card-links">
+    {% if include.pub.paperurl %}<a href="{{ include.pub.paperurl }}" target="_blank" rel="noopener">PDF</a>{% endif %}
+    {% if include.pub.codeurl %}<a href="{{ include.pub.codeurl }}" target="_blank" rel="noopener">Code</a>{% endif %}
+    {% if include.pub.projecturl %}<a href="{{ include.pub.projecturl }}" target="_blank" rel="noopener">Project</a>{% endif %}
+    {% if include.pub.slidesurl %}<a href="{{ include.pub.slidesurl }}" target="_blank" rel="noopener">Slides</a>{% endif %}
+  </div>
+</div>

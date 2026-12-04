@@ -1,0 +1,27 @@
+---
+layout: default
+---
+
+<article class="page pub-detail">
+  <p class="pub-venue-badge">{{ page.venue }}</p>
+  <h1 class="page-title">{{ page.title }}</h1>
+  <p class="pub-authors">{{ page.authors }}</p>
+  <p class="pub-meta">{{ page.date | date: "%Y 年 %m 月" }}</p>
+
+  <div class="pub-links">
+    {% if page.paperurl %}<a class="btn btn-primary" href="{{ page.paperurl }}" target="_blank" rel="noopener">论文 PDF</a>{% endif %}
+    {% if page.codeurl %}<a class="btn" href="{{ page.codeurl }}" target="_blank" rel="noopener">代码</a>{% endif %}
+    {% if page.projecturl %}<a class="btn" href="{{ page.projecturl }}" target="_blank" rel="noopener">项目主页</a>{% endif %}
+    {% if page.slidesurl %}<a class="btn" href="{{ page.slidesurl }}" target="_blank" rel="noopener">Slides</a>{% endif %}
+    {% if page.videourl %}<a class="btn" href="{{ page.videourl }}" target="_blank" rel="noopener">视频</a>{% endif %}
+  </div>
+
+  {% if page.abstract %}
+  <h2>摘要</h2>
+  <p>{{ page.abstract }}</p>
+  {% endif %}
+
+  {{ content }}
+
+  <p class="back-link"><a href="{{ '/publications/' | relative_url }}">← 返回论文列表</a></p>
+</article>

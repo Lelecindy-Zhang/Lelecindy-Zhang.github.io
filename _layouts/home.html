@@ -1,0 +1,75 @@
+---
+layout: default
+---
+
+<!-- 个人名片 Hero 区 -->
+<section class="hero">
+  <div class="hero-avatar">
+    <img src="{{ site.author.avatar | relative_url }}" alt="{{ site.author.name }}" loading="lazy">
+  </div>
+  <div class="hero-info">
+    <h1 class="hero-name">
+      {{ site.author.name }}
+      {% if site.author.name_en and site.author.name_en != "" %}
+        <span class="hero-name-en">{{ site.author.name_en }}</span>
+      {% endif %}
+    </h1>
+    <p class="hero-position">
+      {% if site.author.position and site.author.position != "" %}{{ site.author.position }} · {% endif %}{{ site.author.affiliation }}
+    </p>
+    {% if site.author.location and site.author.location != "" %}
+      <p class="hero-location">{{ site.author.location }}</p>
+    {% endif %}
+    <div class="hero-links">
+      {% if site.author.email and site.author.email != "" %}
+        <a class="btn btn-primary" href="mailto:{{ site.author.email }}">邮件联系</a>
+      {% endif %}
+      {% if site.author.googlescholar and site.author.googlescholar != "" %}
+        <a class="btn" href="{{ site.author.googlescholar }}" target="_blank" rel="noopener">Google Scholar</a>
+      {% endif %}
+      {% if site.author.github and site.author.github != "" %}
+        <a class="btn" href="https://github.com/{{ site.author.github }}" target="_blank" rel="noopener">GitHub</a>
+      {% endif %}
+      {% if site.author.orcid and site.author.orcid != "" %}
+        <a class="btn" href="{{ site.author.orcid }}" target="_blank" rel="noopener">ORCID</a>
+      {% endif %}
+      <a class="btn" href="{{ '/cv/' | relative_url }}">个人简历</a>
+    </div>
+  </div>
+</section>
+
+<!-- 关于我 / 自我介绍（正文在 _pages/about.md 中编辑） -->
+<section class="section">
+  {{ content }}
+</section>
+
+<!-- 最新动态（编辑 _data/news.yml） -->
+{% if site.data.news %}
+<section class="section">
+  <h2 class="section-title">最新动态</h2>
+  <ul class="news-list">
+    {% for item in site.data.news limit:6 %}
+    <li class="news-item">
+      <span class="news-date">{{ item.date }}</span>
+      <span class="news-text">{{ item.text }}</span>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+<!-- 精选论文（在 _publications/ 的某篇 front matter 里加 selected: true 即出现在这里） -->
+{% assign selected = site.publications | where: "selected", true | sort: "date" | reverse %}
+{% if selected.size > 0 %}
+<section class="section">
+  <div class="section-head">
+    <h2 class="section-title">精选论文</h2>
+    <a class="section-more" href="{{ '/publications/' | relative_url }}">全部论文 →</a>
+  </div>
+  <div class="pub-grid">
+    {% for pub in selected limit:4 %}
+      {% include pub-card.html pub=pub %}
+    {% endfor %}
+  </div>
+</section>
+{% endif %}

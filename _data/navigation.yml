@@ -1,0 +1,9 @@
+# 导航栏菜单（显示在页面顶部）
+- title: 首页
+  url: /
+- title: 论文发表
+  url: /publications/
+- title: 学术报告
+  url: /talks/
+- title: 个人简历
+  url: /cv/
